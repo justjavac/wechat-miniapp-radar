@@ -41,7 +41,7 @@ export function SiteFooter() {
           <p className="text-xs font-semibold text-muted-foreground">产品</p>
           <div className="flex flex-wrap gap-x-4 gap-y-2 lg:grid lg:gap-2">
             {productLinks.map((item) => (
-              <Link className="focus-ring rounded-sm text-muted-foreground hover:text-foreground" href={item.href} key={item.href}>
+              <Link className="focus-ring rounded-xs text-muted-foreground hover:text-foreground" href={item.href} key={item.href}>
                 {item.label}
               </Link>
             ))}
@@ -52,13 +52,13 @@ export function SiteFooter() {
           <p className="text-xs font-semibold text-muted-foreground">开放</p>
           <div className="flex flex-wrap gap-x-4 gap-y-2 lg:grid lg:gap-2">
             {dataLinks.map((item) => (
-              <Link className="focus-ring inline-flex items-center gap-1 rounded-sm text-muted-foreground hover:text-foreground" href={item.href} key={item.href}>
+              <Link className="focus-ring inline-flex items-center gap-1 rounded-xs text-muted-foreground hover:text-foreground" href={item.href} key={item.href}>
                 {item.label === "RSS" ? <Rss aria-hidden="true" className="h-3.5 w-3.5" /> : null}
                 {item.label}
               </Link>
             ))}
             <a
-              className="focus-ring inline-flex items-center gap-1 rounded-sm text-muted-foreground hover:text-foreground"
+              className="focus-ring inline-flex items-center gap-1 rounded-xs text-muted-foreground hover:text-foreground"
               href={GITHUB_REPOSITORY_URL}
               rel="noreferrer"
               target="_blank"

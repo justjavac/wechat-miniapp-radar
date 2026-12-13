@@ -103,7 +103,7 @@ export function ResourceMaintenanceForm({ resources }: { resources: EditableReso
           资源
         </label>
         <select
-          className="focus-ring min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
+          className="focus-ring min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm outline-hidden"
           id="resource-id"
           onChange={(event) => changeSelected(event.target.value)}
           value={selected.id}
@@ -119,7 +119,7 @@ export function ResourceMaintenanceForm({ resources }: { resources: EditableReso
           <label className="block text-sm font-semibold">
             推荐状态
             <select
-              className="focus-ring mt-2 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm font-normal outline-none"
+              className="focus-ring mt-2 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm font-normal outline-hidden"
               onChange={(event) => setStatus(event.target.value as RadarStatus)}
               value={status}
             >
@@ -134,7 +134,7 @@ export function ResourceMaintenanceForm({ resources }: { resources: EditableReso
           <label className="block text-sm font-semibold">
             维护状态
             <select
-              className="focus-ring mt-2 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm font-normal outline-none"
+              className="focus-ring mt-2 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm font-normal outline-hidden"
               onChange={(event) => setMaintainStatus(event.target.value as MaintainStatus)}
               value={maintainStatus}
             >
@@ -149,7 +149,7 @@ export function ResourceMaintenanceForm({ resources }: { resources: EditableReso
           <label className="block text-sm font-semibold">
             风险等级
             <select
-              className="focus-ring mt-2 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm font-normal outline-none"
+              className="focus-ring mt-2 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm font-normal outline-hidden"
               onChange={(event) => setRiskLevel(event.target.value as RiskLevel)}
               value={riskLevel}
             >
@@ -168,7 +168,7 @@ export function ResourceMaintenanceForm({ resources }: { resources: EditableReso
           摘要
         </label>
         <textarea
-          className="focus-ring min-h-32 w-full resize-y rounded-md border border-border bg-background px-3 py-3 text-sm leading-6 outline-none"
+          className="focus-ring min-h-32 w-full resize-y rounded-md border border-border bg-background px-3 py-3 text-sm leading-6 outline-hidden"
           id="resource-summary"
           onChange={(event) => setSummary(event.target.value)}
           value={summary}

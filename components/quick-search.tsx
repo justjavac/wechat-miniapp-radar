@@ -161,7 +161,7 @@ export function QuickSearch() {
       </Button>
 
       {open ? (
-        <div className="fixed inset-0 z-50 bg-background/75 p-4 backdrop-blur-sm" onClick={onBackdropClick} role="presentation">
+        <div className="fixed inset-0 z-50 bg-background/75 p-4 backdrop-blur-xs" onClick={onBackdropClick} role="presentation">
           <div
             className="mx-auto mt-16 max-w-2xl overflow-hidden rounded-lg border border-border bg-surface shadow-radar"
             ref={dialogRef}
@@ -174,7 +174,7 @@ export function QuickSearch() {
             <div className="flex items-center gap-2 border-b border-border px-4 py-3">
               <Search aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
               <input
-                className="min-h-11 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+                className="min-h-11 flex-1 bg-transparent text-base outline-hidden placeholder:text-muted-foreground"
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="搜索 Taro、云开发、组件库或输入命令"
                 ref={inputRef}

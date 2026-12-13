@@ -24,7 +24,6 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2024",
-    "baseUrl": ".",
     "paths": {
       "@/*": [
         "./*"
