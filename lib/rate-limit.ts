@@ -6,6 +6,19 @@ interface Bucket {
 }
 
 const buckets = new Map<string, Bucket>();
+const MAX_MEMORY_BUCKETS = 1000;
+
+function pruneExpiredBuckets(now: number) {
+  for (const [key, bucket] of buckets) {
+    if (bucket.resetAt <= now) buckets.delete(key);
+  }
+
+  while (buckets.size > MAX_MEMORY_BUCKETS) {
+    const oldest = buckets.keys().next().value;
+    if (oldest === undefined) break;
+    buckets.delete(oldest);
+  }
+}
 
 function memoryRateLimit({
   key,
@@ -17,6 +30,8 @@ function memoryRateLimit({
   windowMs: number;
 }) {
   const now = Date.now();
+  if (buckets.size > MAX_MEMORY_BUCKETS) pruneExpiredBuckets(now);
+
   const current = buckets.get(key);
 
   if (!current || current.resetAt <= now) {
