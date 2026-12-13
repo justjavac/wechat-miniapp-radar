@@ -71,7 +71,7 @@ export function AdvisorForm() {
           选型问题
         </label>
         <textarea
-          className="focus-ring mt-2 min-h-44 w-full resize-y rounded-md border border-border bg-background px-3 py-3 text-base leading-7 outline-none"
+          className="focus-ring mt-2 min-h-44 w-full resize-y rounded-md border border-border bg-background px-3 py-3 text-base leading-7 outline-hidden"
           id="advisor-question"
           onChange={(event) => setQuestion(event.target.value)}
           value={question}

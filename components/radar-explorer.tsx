@@ -163,7 +163,7 @@ export function RadarExplorer({
               搜索资源、框架、场景
             </span>
             <input
-              className="focus-ring min-h-11 w-full rounded-md border border-border bg-surface px-3 text-base outline-none placeholder:text-muted-foreground"
+              className="focus-ring min-h-11 w-full rounded-md border border-border bg-surface px-3 text-base outline-hidden placeholder:text-muted-foreground"
               onChange={(event) => setQuery(event.target.value)}
               placeholder="例如 Taro、组件、云开发、支付"
               type="search"

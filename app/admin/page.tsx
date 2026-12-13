@@ -90,7 +90,7 @@ function UnauthorizedAdmin({ authFailed }: { authFailed: boolean }) {
           Admin token
         </label>
         <input
-          className="focus-ring min-h-11 flex-1 rounded-md border border-border bg-background px-3 text-sm outline-none"
+          className="focus-ring min-h-11 flex-1 rounded-md border border-border bg-background px-3 text-sm outline-hidden"
           id="admin-token"
           name="token"
           placeholder="ADMIN_TOKEN"
@@ -399,7 +399,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
                   className="grid gap-3 border-b border-border px-4 py-3 text-sm last:border-b-0 lg:grid-cols-[minmax(0,1fr)_180px_minmax(0,1.4fr)_88px]"
                   key={score.id}
                 >
-                  <Link className="focus-ring rounded-sm font-semibold hover:text-primary" href={`/resources/${score.id}`}>
+                  <Link className="focus-ring rounded-xs font-semibold hover:text-primary" href={`/resources/${score.id}`}>
                     {score.title}
                   </Link>
                   <span className="flex flex-wrap gap-2">

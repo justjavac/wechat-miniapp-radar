@@ -151,7 +151,7 @@ export function DoctorForm() {
           <label className="block text-sm font-semibold" htmlFor="doctor-package">
             package.json
             <textarea
-              className="focus-ring mt-2 min-h-44 w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 outline-none"
+              className="focus-ring mt-2 min-h-44 w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 outline-hidden"
               id="doctor-package"
               onChange={(event) => setPackageJson(event.target.value)}
               value={packageJson}
@@ -161,7 +161,7 @@ export function DoctorForm() {
           <label className="block text-sm font-semibold" htmlFor="doctor-project-config">
             project.config.json
             <textarea
-              className="focus-ring mt-2 min-h-24 w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 outline-none"
+              className="focus-ring mt-2 min-h-24 w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 outline-hidden"
               id="doctor-project-config"
               onChange={(event) => setProjectConfigJson(event.target.value)}
               value={projectConfigJson}
@@ -171,7 +171,7 @@ export function DoctorForm() {
           <label className="block text-sm font-semibold" htmlFor="doctor-app-json">
             app.json
             <textarea
-              className="focus-ring mt-2 min-h-24 w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 outline-none"
+              className="focus-ring mt-2 min-h-24 w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 outline-hidden"
               id="doctor-app-json"
               onChange={(event) => setAppJson(event.target.value)}
               value={appJson}
@@ -181,7 +181,7 @@ export function DoctorForm() {
           <label className="block text-sm font-semibold" htmlFor="doctor-env-files">
             环境文件名
             <input
-              className="focus-ring mt-2 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm outline-none"
+              className="focus-ring mt-2 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm outline-hidden"
               id="doctor-env-files"
               onChange={(event) => setEnvFiles(event.target.value)}
               placeholder=".env.local, .env.production"
@@ -192,7 +192,7 @@ export function DoctorForm() {
           <label className="block text-sm font-semibold" htmlFor="doctor-gitignore">
             .gitignore
             <textarea
-              className="focus-ring mt-2 min-h-24 w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 outline-none"
+              className="focus-ring mt-2 min-h-24 w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 outline-hidden"
               id="doctor-gitignore"
               onChange={(event) => setGitignoreText(event.target.value)}
               value={gitignoreText}
@@ -312,7 +312,7 @@ export function DoctorForm() {
                 <div className="grid gap-3">
                   {result.report.recommendedResources.map((resource) => (
                     <Link
-                      className="focus-ring rounded-md border border-border p-3 outline-none transition hover:border-primary/40 hover:bg-muted/40"
+                      className="focus-ring rounded-md border border-border p-3 outline-hidden transition hover:border-primary/40 hover:bg-muted/40"
                       href={`/resources/${resource.id}`}
                       key={resource.id}
                     >
