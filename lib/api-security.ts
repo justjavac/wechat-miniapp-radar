@@ -1,3 +1,13 @@
+import { createHash, timingSafeEqual } from "node:crypto";
+
+export function safeSecretEqual(candidate: string | null | undefined, secret: string | null | undefined) {
+  if (typeof candidate !== "string" || typeof secret !== "string") return false;
+
+  const candidateHash = createHash("sha256").update(candidate).digest();
+  const secretHash = createHash("sha256").update(secret).digest();
+  return timingSafeEqual(candidateHash, secretHash);
+}
+
 export function getClientIp(request: Request) {
   const forwardedFor = request.headers.get("x-forwarded-for");
   if (forwardedFor) return forwardedFor.split(",")[0]?.trim() ?? "unknown";
@@ -11,7 +21,10 @@ export function isCronAuthorized(request: Request) {
   const querySecret = url.searchParams.get("secret");
 
   if (secret) {
-    return authorization === `Bearer ${secret}` || querySecret === secret;
+    const bearerToken = authorization?.startsWith("Bearer ")
+      ? authorization.slice("Bearer ".length)
+      : null;
+    return safeSecretEqual(bearerToken, secret) || safeSecretEqual(querySecret, secret);
   }
 
   return process.env.NODE_ENV !== "production";
