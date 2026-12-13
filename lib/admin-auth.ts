@@ -1,3 +1,5 @@
+import { safeSecretEqual } from "@/lib/api-security";
+
 export const ADMIN_SESSION_COOKIE = "miniprogram_radar_admin";
 
 export function isAdminConfigured() {
@@ -11,7 +13,7 @@ export function isAdminTokenValid(token: string | null | undefined) {
     return process.env.NODE_ENV !== "production";
   }
 
-  return token === configuredToken;
+  return safeSecretEqual(token, configuredToken);
 }
 
 export function getAdminTokenFromRequest(request: Request) {
