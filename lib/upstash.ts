@@ -39,7 +39,8 @@ export async function upstashCommand<T>(command: Array<string | number>): Promis
       authorization: `Bearer ${config.token}`,
       "content-type": "application/json"
     },
-    body: JSON.stringify(command)
+    body: JSON.stringify(command),
+    signal: AbortSignal.timeout(5000)
   });
 
   if (!response.ok) {
