@@ -1684,6 +1684,20 @@ categories:
               topics:
                 - Demo
                 - 可以直接运行成功
+          - id: github-com-kaixiaohuo2026afkdoudianhongtoolbox
+            title: kaixiaohuo2026-afk/doudianhong-toolbox
+            url: https://github.com/kaixiaohuo2026-afk/doudianhong-toolbox
+            description: 抖点红工具箱：本地商家获客工具小程序（已上线，微信搜一搜「抖点红工具箱」），49 个行业 35 个工具，含小红书文案公式库、账号诊断、投流预算测算与毛利计算
+            note: ""
+            metadata:
+              language:
+                - zh-CN
+              difficulty: beginner
+              topics:
+                - Demo
+                - 可以直接运行成功
+                - 本地商家
+                - 获客工具
       - id: section-2
         name: 数据接口有问题
         resources:
