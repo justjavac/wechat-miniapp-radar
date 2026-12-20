@@ -1,9 +1,9 @@
 {
   "generatedAt": "2026-09-29T06:07:57.859Z",
   "stats": {
-    "total": 237,
+    "total": 238,
     "adopt": 18,
-    "trial": 8,
+    "trial": 9,
     "assess": 201,
     "hold": 10,
     "highRisk": 10,
@@ -2545,6 +2545,24 @@
           "type": "github",
           "label": "GitHub",
           "url": "https://github.com/WYQilin/aigallery"
+        }
+      ]
+    },
+    {
+      "id": "github-com-kaixiaohuo2026afkdoudianhongtoolbox",
+      "title": "kaixiaohuo2026-afk/doudianhong-toolbox",
+      "status": "trial",
+      "maintainStatus": "unknown",
+      "riskLevel": "low",
+      "type": "example",
+      "reasons": [
+        "GitHub: https://github.com/kaixiaohuo2026-afk/doudianhong-toolbox"
+      ],
+      "evidenceRefs": [
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/kaixiaohuo2026-afk/doudianhong-toolbox"
         }
       ]
     },
