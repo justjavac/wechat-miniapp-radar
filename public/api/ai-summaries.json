@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-09-29T06:08:00.775Z",
   "mode": "rules",
-  "count": 237,
+  "count": 238,
   "summaries": [
     {
       "resourceId": "github-com-tencentwepy",
@@ -3145,6 +3145,30 @@
           "type": "github",
           "label": "GitHub",
           "url": "https://github.com/WYQilin/aigallery"
+        }
+      ]
+    },
+    {
+      "resourceId": "github-com-kaixiaohuo2026afkdoudianhongtoolbox",
+      "title": "kaixiaohuo2026-afk/doudianhong-toolbox",
+      "summary": "抖点红工具箱：本地商家获客工具小程序（已上线，微信搜一搜「抖点红工具箱」），49 个行业 35 个工具，含小红书文案公式库、账号诊断、投流预算测算与毛利计算。作为示例项目，当前适合试用验证。",
+      "recommendation": "kaixiaohuo2026-afk/doudianhong-toolbox 适合在明确场景中试用验证，适合 Demo、可以直接运行成功、本地商家、获客工具。",
+      "riskNotes": [
+        "当前维护状态：unknown。",
+        "当前风险等级：low。"
+      ],
+      "useCases": [
+        "Demo",
+        "可以直接运行成功",
+        "本地商家",
+        "获客工具"
+      ],
+      "notRecommendedFor": [],
+      "evidenceRefs": [
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/kaixiaohuo2026-afk/doudianhong-toolbox"
         }
       ]
     },

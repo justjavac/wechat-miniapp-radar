@@ -2776,6 +2776,28 @@
       }
     },
     {
+      "id": "github-com-kaixiaohuo2026afkdoudianhongtoolbox",
+      "title": "kaixiaohuo2026-afk/doudianhong-toolbox",
+      "url": "https://github.com/kaixiaohuo2026-afk/doudianhong-toolbox",
+      "description": "抖点红工具箱：本地商家获客工具小程序（已上线，微信搜一搜「抖点红工具箱」），49 个行业 35 个工具，含小红书文案公式库、账号诊断、投流预算测算与毛利计算",
+      "category": "Demo",
+      "categoryId": "demo",
+      "section": "可以直接运行成功",
+      "sectionId": "section-1",
+      "metadata": {
+        "language": [
+          "zh-CN"
+        ],
+        "difficulty": "beginner",
+        "topics": [
+          "Demo",
+          "可以直接运行成功",
+          "本地商家",
+          "获客工具"
+        ]
+      }
+    },
+    {
       "id": "github-com-eastworldwechat-app-mall",
       "title": "EastWorld/wechat-app-mall ★3000+",
       "url": "https://github.com/EastWorld/wechat-app-mall",
