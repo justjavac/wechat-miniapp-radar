@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { getAiConfig } from "@/lib/ai-config";
+import { aiKeyName, getAiConfig } from "@/lib/ai-config";
 import { describeUpstashRedisEnvRequirement, hasUpstashRedis } from "@/lib/upstash";
 
 type StepStatus = "ready" | "skipped" | "pass" | "fail";
@@ -129,7 +129,7 @@ if (!execute) {
       ? [`${describeUpstashRedisEnvRequirement()} is required by expect-redis.`]
       : []),
     ...(expectSiteUrl && !hasSiteUrlEnv() ? ["SITE_URL or NEXT_PUBLIC_SITE_URL is required by expect-site-url."] : []),
-    ...(expectOpenAi && !ai.configured ? ["OPENAI_API_KEY is required by expect-openai."] : [])
+    ...(expectOpenAi && !ai.configured ? [`${aiKeyName(ai.provider)} is required by expect-openai.`] : [])
   ];
 
   console.log(

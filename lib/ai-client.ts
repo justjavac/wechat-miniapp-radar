@@ -1,4 +1,4 @@
-import { getAiConfig, type AiConfig } from "@/lib/ai-config";
+import { aiKeyName, getAiConfig, type AiConfig } from "@/lib/ai-config";
 import type { AiPromptMessage } from "@/lib/ai-prompts";
 
 export interface AiJsonCompletionResult<T> {
@@ -104,8 +104,9 @@ async function requestChatCompletion<T>({
   messages: AiPromptMessage[];
   timeoutMs: number;
 }) {
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
-  if (!apiKey) throw new Error("OPENAI_API_KEY is not configured.");
+  const keyName = aiKeyName(config.provider);
+  const apiKey = process.env[keyName]?.trim();
+  if (!apiKey) throw new Error(`${keyName} is not configured.`);
 
   const { response, text } = await fetchTextWithTimeout(
     completionUrl(config),

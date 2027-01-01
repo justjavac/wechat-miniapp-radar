@@ -1,5 +1,5 @@
 import type { HealthCheck } from "@/lib/health";
-import { describeAiProvider } from "@/lib/ai-config";
+import { aiKeyName, describeAiProvider } from "@/lib/ai-config";
 
 export type ProductionReadinessStatus = "ready" | "missing" | "optional";
 
@@ -108,9 +108,11 @@ export function buildProductionReadiness(health: HealthCheck): ProductionReadine
       title: "真实 AI",
       status: health.integrations.openai ? "ready" : "optional",
       detail: health.integrations.openai
-        ? `OPENAI_API_KEY 已配置，Advisor 会通过 ${describeAiProvider(health.integrations.ai.provider)} 调用主模型 ${health.integrations.ai.model}，失败后尝试备用模型 ${health.integrations.ai.fallbackModel}。`
+        ? `${aiKeyName(health.integrations.ai.provider)} 已配置，Advisor 会通过 ${describeAiProvider(health.integrations.ai.provider)} 调用主模型 ${health.integrations.ai.model}，失败后尝试备用模型 ${health.integrations.ai.fallbackModel}。`
         : "真实 AI 暂未启用，Advisor 使用规则结果，可继续导出 prompt contract。",
-      action: `需要真实 AI 时，只在服务端环境变量中配置 OPENAI_API_KEY；如使用 OpenRouter，同时配置 OPENAI_API_URL=${health.integrations.ai.provider === "openrouter" ? health.integrations.ai.apiUrl : "https://openrouter.ai/api/v1"}、OPENAI_MODEL 和 OPENAI_FALLBACK_MODEL。模型输出必须通过本地资源和 evidence 校验，否则自动回退规则结果。`,
+      action: health.integrations.ai.provider === "xindu"
+        ? "只在服务端设置 XINDU_API_KEY，并按密钥可用范围选择主模型和备用模型。模型输出校验失败时自动回退规则建议。"
+        : "需要真实 AI 时，只在服务端配置 OPENAI_API_KEY。如使用 OpenRouter，同时配置 OPENAI_API_URL=https://openrouter.ai/api/v1、OPENAI_MODEL 和 OPENAI_FALLBACK_MODEL。模型输出必须通过本地资源和 evidence 校验，否则自动回退规则结果。",
       command: "EXPECT_OPENAI=1 npm run mvp:check -- <production-url>"
     })
   ];

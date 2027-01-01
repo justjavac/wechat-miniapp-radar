@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { aiKeyName, getAiConfig } from "@/lib/ai-config";
 import { describeUpstashRedisEnvRequirement, hasUpstashRedis } from "@/lib/upstash";
 
 type CheckStatus = "pass" | "warn" | "fail";
@@ -90,6 +91,7 @@ const requiredEnvKeys = [
   "SITE_URL",
   "NEXT_PUBLIC_SITE_URL",
   "OPENAI_API_KEY",
+  "XINDU_API_KEY",
   "OPENAI_API_URL",
   "OPENAI_MODEL",
   "OPENAI_FALLBACK_MODEL",
@@ -529,7 +531,7 @@ checks.push(
 checks.push(checkEnv("CRON_SECRET", false));
 checks.push(checkEnv("ADMIN_TOKEN", false));
 checks.push(checkEnv("GITHUB_TOKEN", false));
-checks.push(checkEnv("OPENAI_API_KEY", false));
+checks.push(checkEnv(aiKeyName(getAiConfig().provider), false));
 checks.push(checkEnv("OPENAI_API_URL", false));
 checks.push(checkEnv("OPENAI_MODEL", false));
 checks.push(checkEnv("OPENAI_FALLBACK_MODEL", false));

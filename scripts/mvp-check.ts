@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { describeAiProvider, getAiConfig } from "@/lib/ai-config";
+import { aiKeyName, describeAiProvider, getAiConfig } from "@/lib/ai-config";
 import { describeUpstashRedisEnvRequirement, hasUpstashRedis } from "@/lib/upstash";
 
 type CheckStatus = "pass" | "warn" | "fail";
@@ -196,19 +196,20 @@ checkRedisEnv();
 checkEnv("OPERATION_LOG_RETENTION_DAYS", false);
 
 const ai = getAiConfig();
+const keyName = aiKeyName(ai.provider);
 if (ai.configured) {
-  pass("env:OPENAI_API_KEY", `OPENAI_API_KEY is configured for real AI via ${describeAiProvider(ai.provider)}.`);
+  pass(`env:${keyName}`, `${keyName} is configured for real AI via ${describeAiProvider(ai.provider)}.`);
   pass("env:OPENAI_API_URL", `AI endpoint is ${ai.apiUrl}.`);
   pass("env:OPENAI_MODEL", `Primary AI model is ${ai.model}.`);
   pass("env:OPENAI_FALLBACK_MODEL", `Fallback AI model is ${ai.fallbackModel}.`);
 } else {
   warnOrFail(
-    "env:OPENAI_API_KEY",
-    "OPENAI_API_KEY is not configured. Real AI remains disabled; rule-based summaries and Advisor stay available.",
+    `env:${keyName}`,
+    `${keyName} is not configured. Real AI remains disabled. Rule-based summaries and Advisor stay available.`,
     process.env.EXPECT_OPENAI === "1"
   );
   if (process.env.OPENAI_API_URL) {
-    record("env:OPENAI_API_URL", "warn", "OPENAI_API_URL is configured, but OPENAI_API_KEY is missing.");
+    record("env:OPENAI_API_URL", "warn", `OPENAI_API_URL is configured, but ${keyName} is missing.`);
   }
 }
 
