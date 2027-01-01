@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { Activity, AlertTriangle, CheckCircle2, Database, FileClock, KeyRound, ListChecks, Lock, Radio, ScrollText, ShieldCheck, UploadCloud, Wrench } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, Database, ExternalLink, FileClock, KeyRound, ListChecks, Lock, Radio, ScrollText, ShieldCheck, UploadCloud, Wrench } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ResourceMaintenanceForm, type EditableResource } from "@/app/admin/resource-maintenance-form";
 import { ADMIN_SESSION_COOKIE, isAdminConfigured, isAdminTokenValid } from "@/lib/admin-auth";
+import { aiKeyUrl, describeAiProvider } from "@/lib/ai-config";
 import { getHealthCheck } from "@/lib/health";
 import { getRecentOperationLogs } from "@/lib/operation-log";
 import { buildProductionReadiness, summarizeProductionReadiness, type ProductionReadinessStatus } from "@/lib/production-readiness";
@@ -55,7 +56,7 @@ function ReadinessBadge({ status }: { status: ProductionReadinessStatus }) {
     missing: "hold",
     optional: "assess"
   };
-  return <Badge variant={variants[status]}>{labels[status]}</Badge>;
+  return <Badge className="shrink-0" variant={variants[status]}>{labels[status]}</Badge>;
 }
 
 function maintenanceHref(resourceId: string) {
@@ -122,6 +123,8 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
   ]);
   const stats = getStats(resources);
   const categories = getCategories(resources);
+  const aiProvider = health.integrations.ai.provider;
+  const keyUrl = aiKeyUrl(aiProvider);
   const configuredIntegrations =
     Number(health.integrations.openai) +
     Number(health.integrations.github) +
@@ -256,7 +259,20 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
           </CardHeader>
           <CardContent className="grid gap-3 text-sm sm:grid-cols-2">
             <div className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
-              <span>AI Provider</span>
+              <div className="min-w-0">
+                <p className="break-words">{describeAiProvider(aiProvider)}</p>
+                {keyUrl && (
+                  <a
+                    href={keyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 rounded-sm text-xs text-primary underline-offset-4 hover:underline focus-visible:outline-2"
+                  >
+                    获取 API 密钥
+                    <ExternalLink aria-hidden="true" className="size-3.5" />
+                  </a>
+                )}
+              </div>
               <StatusBadge enabled={health.integrations.openai} />
             </div>
             <div className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
@@ -309,7 +325,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-3 lg:grid-cols-3">
+          <div className="grid gap-3 wrap-anywhere lg:grid-cols-3">
             {productionReadiness.map((item) => (
               <div className="rounded-lg border border-border bg-background px-4 py-3 text-sm" key={item.id}>
                 <div className="flex items-start justify-between gap-3">
