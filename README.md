@@ -21,6 +21,8 @@ AI 驱动的小程序生态选型与风险评估工具，把微信小程序开�
 - Doctor：粘贴小程序项目配置，识别框架依赖、过时方案和迁移风险。
 - Weekly：查看小程序生态周报和近期风险信号。
 
+Advisor 和资源摘要支持 [OpenAI](https://platform.openai.com/api-keys)、[OpenRouter](https://openrouter.ai/keys)、[星渡 Xindu](https://xindu.xyz) 等兼容服务。未配置 AI 时仍可使用规则建议。
+
 ## 数据概览
 
 当前数据集中包含 238 个小程序生态资源。完整资源可在 Radar 页面和导出能力中查看。
