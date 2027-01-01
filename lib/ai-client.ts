@@ -65,28 +65,6 @@ async function fetchTextWithTimeout(url: string, init: RequestInit, timeoutMs: n
   }
 }
 
-function stringifyProviderError(value: unknown) {
-  if (typeof value === "string") return value;
-  if (typeof value === "object" && value !== null) {
-    const error = value as Record<string, unknown>;
-    const parts = [
-      typeof error.message === "string" ? error.message : null,
-      typeof error.code === "string" || typeof error.code === "number" ? `code=${String(error.code)}` : null
-    ];
-    const metadata = error.metadata;
-    if (typeof metadata === "object" && metadata !== null) {
-      const fields = metadata as Record<string, unknown>;
-      parts.push(typeof fields.reason === "string" ? fields.reason : null);
-      parts.push(typeof fields.raw === "string" ? fields.raw : null);
-      parts.push(typeof fields.provider_name === "string" ? `provider=${fields.provider_name}` : null);
-    }
-
-    const message = parts.filter(Boolean).join("; ");
-    if (message) return message;
-  }
-  return null;
-}
-
 function extractJsonText(text: string) {
   const trimmed = text.trim();
   const fenced = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
@@ -152,8 +130,10 @@ async function requestChatCompletion<T>({
 
   const payload = parseCompletionPayload(text);
   if (!response.ok) {
-    const providerError = stringifyProviderError(payload?.error);
-    throw new Error(providerError ? `AI provider rejected ${model}: ${providerError}` : `AI provider rejected ${model} with HTTP ${response.status}.`);
+    throw new Error(`AI provider rejected ${model} with HTTP ${response.status}.`);
+  }
+  if (payload?.error != null) {
+    throw new Error(`AI provider returned an error for ${model}.`);
   }
 
   const content = payload?.choices?.[0]?.message?.content;

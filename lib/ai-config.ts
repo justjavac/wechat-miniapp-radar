@@ -16,7 +16,8 @@ export interface AiConfig {
 
 function normalizeApiUrl(value: string | undefined) {
   const trimmed = value?.trim();
-  return (trimmed && trimmed.length > 0 ? trimmed : DEFAULT_OPENAI_API_URL).replace(/\/+$/, "");
+  const url = trimmed || DEFAULT_OPENAI_API_URL;
+  return url.replace(/\/+$/, "").replace(/\/+chat\/completions$/i, "");
 }
 
 function providerForApiUrl(apiUrl: string): AiProvider {
